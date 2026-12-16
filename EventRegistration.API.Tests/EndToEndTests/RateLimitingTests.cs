@@ -9,7 +9,8 @@ public class RateLimitingTests
     [Fact]
     public async Task GlobalLimiter_SharesLimitAcrossRoutesAndSeparatesConnectionIps()
     {
-        await using var factory = new EventRegistrationApiFactory();
+        await using var factory = new EventRegistrationApiFactory()
+            .WithWebHostBuilder(builder => builder.UseSetting("https_port", "443"));
         using var client = factory.CreateClient();
         var firstIp = IPAddress.Parse("192.0.2.1");
 
