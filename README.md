@@ -61,6 +61,12 @@ dotnet test
 
 When running in development mode, Swagger UI is available at `https://localhost:7231/swagger`
 
+The API limits each connection IP address to 100 requests per minute using a
+fixed window. Excess requests receive HTTP 429. This limit applies to all
+requests, including Swagger and redirects, and is maintained separately by each
+API instance. Forwarded IP headers are not used; behind a reverse proxy, clients
+sharing the proxy's connection IP also share a limit.
+
 ## Technology Stack
 
 - ASP.NET Core 9.0
